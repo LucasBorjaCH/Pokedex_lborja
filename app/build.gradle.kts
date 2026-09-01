@@ -1,12 +1,16 @@
+import io.netty.util.ReferenceCountUtil.release
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.ksp) // 👈 Habilita que se entienda ksp() en dependencies
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.kotlin.android) // 👈 Habilita que se entienda ksp() en dependencies
 }
 
 android {
     namespace = "com.techmania.pokedex"
-    compileSdk = 35
+    compileSdk =35
+
 
     defaultConfig {
         applicationId = "com.techmania.pokedex"
@@ -20,11 +24,7 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
+            isMinifyEnabled = false // Sintaxis correcta
         }
     }
 
@@ -35,6 +35,9 @@ android {
 
     buildFeatures {
         compose = true
+    }
+    kotlinOptions {
+        jvmTarget = "17"
     }
 }
 
@@ -55,10 +58,10 @@ dependencies {
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
 
-    val roomVersion = "2.6.1"
-    implementation("androidx.room:room-runtime:$roomVersion")
-    implementation("androidx.room:room-ktx:$roomVersion")
-    ksp("androidx.room:room-compiler:$roomVersion") // 👈 Ya no dará "unresolved reference"
+    val roomVersion = "3.0.0"
+
+    implementation("androidx.room3:room3-runtime:$roomVersion")
+    ksp("androidx.room3:room3-compiler:$roomVersion")
 
     implementation("io.coil-kt:coil-compose:2.6.0")
 

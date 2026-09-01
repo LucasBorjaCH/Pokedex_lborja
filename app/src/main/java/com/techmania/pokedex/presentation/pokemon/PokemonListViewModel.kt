@@ -35,10 +35,13 @@ class PokemonListViewModel(
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true, error = null) }
 
-            getPokemonsUseCase()
+            getPokemonsUseCase(limit = 151, offset = 0)
                 .onSuccess { pokemonsList ->
                     _state.update { currentState ->
-                        currentState.copy(isLoading = false, pokemons = pokemonsList)
+                        currentState.copy(
+                            isLoading = false,
+                            pokemons = pokemonsList
+                        )
                     }
                 }
                 .onFailure { throwable ->

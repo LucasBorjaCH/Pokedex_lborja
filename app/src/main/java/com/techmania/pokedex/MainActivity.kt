@@ -23,7 +23,7 @@ class MainActivity : ComponentActivity() {
                     color = MaterialTheme.colorScheme.background
                 ) {
                     val navController = rememberNavController()
-                    // AppNavGraph(navController = navController)
+                    AppNavGraph(navController = navController)
                 }
             }
         }

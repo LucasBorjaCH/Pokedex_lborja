@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -26,6 +27,7 @@ import androidx.navigation.compose.rememberNavController
 import com.techmania.pokedex.presentation.navigation.BottomNavItem
 import com.techmania.pokedex.ui.theme.PokedexTheme
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.techmania.pokedex.presentation.pokemon.PokemonListScreen
 import com.techmania.pokedex.presentation.pokemon.PokemonListViewModel
@@ -111,7 +113,8 @@ fun PokedexBottomBar(navController: NavHostController) {
                     Icon(
                         painter = painterResource(id = item.iconRes),
                         contentDescription = item.title,
-                        tint = if (isSelected) Color(0xFF60A5FA) else Color.Gray
+                        modifier = Modifier.size(24.dp),
+                        tint = Color.Unspecified
                     )
                 },
                 label = {
@@ -129,7 +132,7 @@ fun PokedexBottomBar(navController: NavHostController) {
                     }
                 },
                 colors = NavigationBarItemDefaults.colors(
-                    indicatorColor = Color.White.copy(alpha = 0.1f)
+                    indicatorColor = Color(0xFF1E293B)
                 )
             )
         }
